@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач — OpenAPI {{ version }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>Swagger / OpenAPI</h1>
+    <nav aria-label="Документация API">
+      <a href="/docs?api=v1">REST API v1</a> · <a href="/docs?api=v2">REST API v2</a> ·
+      <a href="/openapi/{{ version }}.json">OpenAPI JSON</a> ·
+      <a href="/docs?ui=modern">Полный Swagger UI</a> · <a href="/">Список задач</a>
+    </nav>
+    <p>Открыта версия <strong>{{ version }}</strong>. Выполните POST /api/{{ version }}/auth/login, чтобы сохранить JWT для запросов.</p>
+    <label for="docs-token">JWT</label>
+    <input id="docs-token" type="password" autocomplete="off">
+    <button id="docs-logout" type="button" class="secondary">Очистить JWT</button>
+    <p id="docs-auth" class="hint" role="status"></p>
+    <noscript>Для выполнения запросов включите JavaScript. Пути и коды ответа доступны ниже.</noscript>
+  </div>
+
+  {% for path, methods in spec.paths.items() %}
+  {% for method, operation in methods.items() %}
+  <form class="card api-operation" data-method="{{ method|upper }}" data-path="{{ path }}"
+        data-auth="{{ 'yes' if operation.security else 'no' }}">
+    <h2><code>{{ method|upper }} {{ path }}</code></h2>
+    <p>{{ operation.summary }}</p>
+    {% for param in operation.parameters %}
+    <label>{{ param.name }} ({{ param.in }})
+      {% if param.schema.enum %}
+      <select name="{{ param.name }}" data-in="{{ param.in }}">
+        <option value="">По умолчанию</option>
+        {% for value in param.schema.enum %}<option value="{{ value }}">{{ value }}</option>{% endfor %}
+      </select>
+      {% else %}
+      <input name="{{ param.name }}" data-in="{{ param.in }}"{% if param.required %} required{% endif %}>
+      {% endif %}
+    </label>
+    {% endfor %}
+    {% if operation.requestBody %}
+    {% set ref = operation.requestBody.content['application/json'].schema['$ref'].split('/')|last %}
+    {% set example = spec.components.schemas[ref].example or spec.components.schemas.TaskInput.example %}
+    <label>Тело запроса (JSON)<textarea name="json" rows="6" required>{{ example|tojson(indent=2) }}</textarea></label>
+    {% endif %}
+    <p class="hint">
+      {% for code, response in operation.responses|dictsort %}
+      <span>{{ code }} — {{ response.description }}</span>{% if not loop.last %} · {% endif %}
+      {% endfor %}
+    </p>
+    <button type="submit" disabled>Выполнить</button>
+    <pre class="api-response" aria-live="polite" hidden></pre>
+  </form>
+  {% endfor %}
+  {% endfor %}
+</div>
+<script src="/static/http.js"></script>
+<script src="/static/docs.js"></script>
+</body>
+</html>

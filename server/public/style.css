@@ -1,0 +1,292 @@
+html {
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    color: #17223b;
+    background: #f2f5fa;
+    font-size: 16px
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    min-height: 100vh
+}
+
+.container {
+    max-width: 920px;
+    margin: auto;
+    padding: 26px
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 10px 2px 22px
+}
+
+header h1 {
+    font-size: 32px;
+    font-size: clamp(30px, 5vw, 45px);
+    letter-spacing: -.04em;
+    margin: 4px 0
+}
+
+header p {
+    color: #64748b;
+    margin: 0
+}
+
+header a {
+    color: #235acb;
+    font-weight: 600;
+    text-decoration: none
+}
+
+a { color: #235acb; }
+main, nav, article { display: block; }
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: .1em;
+    color: #5677a5;
+    text-transform: uppercase
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    border: 1px solid #e6ebf2;
+    border-radius: 18px;
+    box-shadow: 0 6px 20px #1429490c;
+    margin-bottom: 17px
+}
+
+h2 {
+    font-size: 19px;
+    margin: 0 0 18px
+}
+
+.row-form {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    flex-wrap: wrap
+}
+
+.row-form label {
+    flex: 1;
+    min-width: 150px
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: #485875;
+    font-weight: 600;
+    margin-bottom: 14px
+}
+
+input,
+textarea,
+select {
+    display: block;
+    font: inherit;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #1c2c44;
+    outline-color: #285bcc
+}
+
+label input, label textarea, label select { margin-top: 6px; }
+
+button {
+    font: inherit;
+    background: #2759c8;
+    color: #fff;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 45px
+}
+
+button.secondary {
+    background: #eaf0fb;
+    color: #204f9f
+}
+
+button.danger {
+    background: #fce8e8;
+    color: #a62828
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait
+}
+
+.hint {
+    font-size: 13px;
+    color: #64748b
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 12px
+}
+
+.section-top h2 {
+    margin: 0
+}
+
+.task-list {
+    display: grid;
+    gap: 12px
+}
+
+.task {
+    padding: 17px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    border: 1px solid #e0e7f0;
+    border-radius: 12px
+}
+
+.task h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    overflow-wrap: anywhere
+}
+
+.task p {
+    white-space: pre-wrap;
+    margin: 6px 0;
+    color: #52617a;
+    overflow-wrap: anywhere
+}
+
+.task .meta {
+    font-size: 13px;
+    color: #697890;
+    margin: 9px 0
+}
+
+.task .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+}
+
+.task button {
+    font-size: 14px;
+    padding: 8px 14px;
+    min-height: 36px
+}
+
+.api-operation h2, .api-response {
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.api-response {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+}
+
+#docs-token { margin: 0 0 12px; }
+
+#message {
+    display: block;
+    min-height: 24px;
+    padding: 0 2px 12px;
+    color: #2b5994
+}
+
+footer {
+    color: #788398;
+    font-size: 13px;
+    padding-bottom: 16px
+}
+
+@media(max-width:650px) {
+    .container {
+        padding: 12px
+    }
+
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px
+    }
+
+    .card {
+        padding: 17px;
+        border-radius: 13px
+    }
+
+    .row-form {
+        display: block
+    }
+
+    .row-form label {
+        min-width: 0
+    }
+
+    .row-form button {
+        width: 100%;
+        margin-bottom: 10px
+    }
+
+    button {
+        width: 100%
+    }
+
+    .section-top button {
+        width: auto
+    }
+
+    .task .actions button {
+        width: auto;
+        flex: 1
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 16px
+    }
+}
+
+@media(max-width:380px) {
+    .container {
+        padding: 8px
+    }
+
+    .card {
+        padding: 12px
+    }
+
+    .task .actions {
+        flex-direction: column
+    }
+
+    .task .actions button {
+        width: 100%
+    }
+}
+
+[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач — Swagger UI</title>
+  <link rel="stylesheet" href="{{ assets }}/swagger-ui.css">
+</head>
+<body>
+<p>Swagger UI {{ version }} · <a href="/docs?ui=legacy">Документация для старых браузеров</a> · <a href="/">Список задач</a></p>
+<p id="swagger-status" role="status">Загрузка Swagger UI…</p>
+<div id="swagger-ui"></div>
+<script src="{{ assets }}/swagger-ui-bundle.js"></script>
+<script src="{{ assets }}/swagger-ui-standalone-preset.js"></script>
+<script>
+(function () {
+  var status = document.getElementById('swagger-status');
+  try {
+    window.ui = SwaggerUIBundle({
+      urls: [{url: '/openapi/v1.json', name: 'REST API v1'},
+             {url: '/openapi/v2.json', name: 'REST API v2'}],
+      'urls.primaryName': 'REST API v2',
+      dom_id: '#swagger-ui',
+      deepLinking: true,
+      presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+      layout: 'StandaloneLayout',
+      validatorUrl: null,
+      displayRequestDuration: true
+    });
+    status.style.display = 'none';
+  } catch (error) {
+    status.textContent = 'Swagger UI не загрузился. Откройте документацию для старых браузеров по ссылке выше.';
+  }
+}());
+</script>
+</body>
+</html>

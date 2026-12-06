@@ -1,0 +1,75 @@
+name: aurora-tasks-lab3
+
+x-backend: &backend
+  environment: &backend-environment
+    TASKS_DB_PATH: /data/tasks.sqlite3
+    TASKS_JWT_SECRET: ${TASKS_JWT_SECRET:?Copy .env.example to .env and set TASKS_JWT_SECRET}
+    TASKS_DEMO_USERS: ${TASKS_DEMO_USERS:-1}
+  volumes:
+    - tasks-data:/data
+  expose:
+    - "8000"
+  restart: unless-stopped
+  stop_grace_period: 12s
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).read()"]
+    interval: 2s
+    timeout: 5s
+    retries: 5
+    start_period: 5s
+
+services:
+  tasks-blue-1:
+    <<: *backend
+    image: lab3-tasks:blue
+    profiles: [blue]
+    build: &blue-build
+      context: ../server
+      args:
+        TASKS_RELEASE: ${TASKS_BLUE_RELEASE:-1.0.0}
+    environment:
+      <<: *backend-environment
+      TASKS_INSTANCE_ID: blue-1
+
+  tasks-blue-2:
+    <<: *backend
+    image: lab3-tasks:blue
+    profiles: [blue]
+    build: *blue-build
+    environment:
+      <<: *backend-environment
+      TASKS_INSTANCE_ID: blue-2
+
+  tasks-green-1:
+    <<: *backend
+    image: lab3-tasks:green
+    profiles: [green]
+    build: &green-build
+      context: ../server
+      args:
+        TASKS_RELEASE: ${TASKS_GREEN_RELEASE:-1.1.0}
+    environment:
+      <<: *backend-environment
+      TASKS_INSTANCE_ID: green-1
+
+  tasks-green-2:
+    <<: *backend
+    image: lab3-tasks:green
+    profiles: [green]
+    build: *green-build
+    environment:
+      <<: *backend-environment
+      TASKS_INSTANCE_ID: green-2
+
+  nginx:
+    image: nginx:1.29-alpine
+    ports:
+      - "8443:443"
+    volumes:
+      - ./nginx:/etc/nginx/lab3:ro
+      - ./certs:/etc/nginx/certs:ro
+    command: [nginx, -c, /etc/nginx/lab3/nginx.conf, -g, 'daemon off;']
+    restart: unless-stopped
+
+volumes:
+  tasks-data:

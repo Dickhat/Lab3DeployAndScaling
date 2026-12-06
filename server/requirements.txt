@@ -1,0 +1,6 @@
+Flask>=3.0,<4
+PyJWT>=2.8,<3
+cryptography>=42,<50
+Flask-Sock>=0.7,<1
+gunicorn>=22,<24
+pytest>=8,<10

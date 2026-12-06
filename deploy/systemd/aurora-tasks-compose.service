@@ -1,0 +1,16 @@
+[Unit]
+Description=Aurora Tasks blue-green deployment
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/aurora-lab3
+ExecStartPre=/bin/sh -c 'until /usr/bin/docker info >/dev/null 2>&1; do sleep 2; done'
+ExecStart=/usr/bin/python3 /opt/aurora-lab3/deploy/lab3.py start
+ExecStop=/usr/bin/python3 /opt/aurora-lab3/deploy/lab3.py stop
+TimeoutStartSec=240
+
+[Install]
+WantedBy=multi-user.target
